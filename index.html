@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>우리집 푸들 자랑 🐩</title>
+  <meta name="description" content="세상에서 제일 귀여운 우리집 푸들을 소개합니다!" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🐩%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #fff7fb;
+      --bg-soft:#ffeefe;
+      --text:#2a2139;
+      --muted:#6a5a87;
+      --card:#ffffff;
+      --accent:#ff72b6;
+      --accent-2:#8a74ff;
+      --ring: rgba(255,114,182,.55);
+      --shadow: 0 10px 25px rgba(255, 114, 182, .15);
+    }
+    :root[data-theme="dark"]{
+      --bg:#0f0c16;
+      --bg-soft:#171227;
+      --text:#f7f4ff;
+      --muted:#c9c2e5;
+      --card:#151021;
+      --accent:#ff72b6;
+      --accent-2:#8a74ff;
+      --ring: rgba(255,114,182,.35);
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at -10% -10%, var(--bg-soft) 0 40%, transparent 40% 100%),
+        radial-gradient(1000px 800px at 110% -10%, var(--bg-soft) 0 40%, transparent 40% 100%),
+        radial-gradient(1200px 600px at 110% 110%, var(--bg-soft) 0 40%, transparent 40% 100%),
+        var(--bg);
+      line-height:1.6;
+    }
+    a{color:var(--accent-2); text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+    header{
+      position:sticky; top:0; z-index: 10;
+      backdrop-filter: blur(6px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--muted) 25%, transparent);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 24px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+    .brand .logo{
+      width:38px; height:38px; display:grid; place-items:center; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+      color:white; font-size:20px;
+    }
+    .nav a.btn, button.btn{
+      border:1px solid color-mix(in oklab, var(--accent-2) 40%, var(--accent) 60%);
+      padding:10px 14px; border-radius:999px; font-weight:700;
+      background:linear-gradient(180deg, color-mix(in oklab, var(--accent) 12%, var(--card)), var(--card));
+      box-shadow: var(--shadow);
+      color:var(--text)
+    }
+    .hero{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:28px; align-items:center;
+      padding: clamp(18px, 3.6vw, 42px) 24px 12px;
+    }
+    .hero h1{
+      font-family:'Jua','Nunito',sans-serif;
+      font-size: clamp(30px, 5.5vw, 64px);
+      line-height:1.05; margin:6px 0 10px;
+      letter-spacing:.2px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px; font-weight:800;
+      background: var(--card); padding:8px 12px; border-radius:999px; border:1px solid color-mix(in oklab, var(--muted) 25%, transparent);
+      box-shadow: var(--shadow);
+    }
+    .stats{display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin-top:16px}
+    .stat{background: var(--card); border-radius:16px; padding:14px; text-align:center; border:1px solid color-mix(in oklab, var(--muted) 25%, transparent); box-shadow: var(--shadow);}
+    .stat b{font-size:28px; display:block}
+    .polaroid{
+      position:relative; background:var(--card); border-radius:18px; padding:12px; rotate:-2deg;
+      border:1px solid color-mix(in oklab, var(--muted) 25%, transparent); box-shadow: var(--shadow);
+    }
+    .polaroid img{width:100%; height:auto; display:block; border-radius:12px}
+    .caption{font-size:14px; text-align:center; margin-top:8px; color:var(--muted)}
+    .section{padding: 20px 24px}
+    .section h2{
+      font-family:'Jua','Nunito',sans-serif; font-size: clamp(22px, 3.5vw, 40px); margin: 8px 0 14px;
+    }
+    .grid{
+      display:grid; gap:12px;
+      grid-template-columns: repeat( auto-fit, minmax(200px, 1fr) );
+    }
+    .card{
+      background:var(--card); border:1px solid color-mix(in oklab, var(--muted) 25%, transparent); border-radius:16px; overflow:hidden; box-shadow: var(--shadow);
+    }
+    .card img{width:100%; aspect-ratio: 4/3; object-fit:cover; display:block}
+    .card .pad{padding:12px}
+    .tag{
+      display:inline-flex; align-items:center; gap:6px; font-size:12px; border:1px solid color-mix(in oklab, var(--muted) 25%, transparent);
+      padding:6px 8px; border-radius:999px; background:var(--bg);
+    }
+    .gallery{columns: 1; column-gap:12px}
+    @media (min-width:700px){ .gallery{ columns: 2; } }
+    @media (min-width:1000px){ .gallery{ columns: 3; } }
+    .gallery figure{ break-inside: avoid; margin:0 0 12px; background:var(--card); border-radius:14px; overflow:hidden; border:1px solid color-mix(in oklab, var(--muted) 25%, transparent); box-shadow: var(--shadow);}
+    .gallery img{ width:100%; display:block; height:auto }
+    .gallery figcaption{ padding:8px 10px; font-size:13px; color:var(--muted) }
+    /* Lightbox */
+    .lightbox{
+      position:fixed; inset:0; display:none; place-items:center; background: color-mix(in oklab, var(--bg) 40%, rgba(0,0,0,.7));
+      backdrop-filter: blur(4px);
+    }
+    .lightbox.open{ display:grid }
+    .lightbox-inner{
+      max-width:min(92vw, 1000px); max-height:85vh; background:var(--card); border-radius:16px; overflow:hidden; box-shadow: var(--shadow); border:1px solid color-mix(in oklab, var(--muted) 25%, transparent);
+    }
+    .lightbox img{display:block; width:100%; height:auto}
+    .lightbox .lb-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; border-top:1px solid color-mix(in oklab, var(--muted) 25%, transparent); color:var(--muted)}
+    .x{border:none; background:transparent; font-size:22px; cursor:pointer; color:var(--muted)}
+    .theme-toggle{background:transparent; border:1px solid color-mix(in oklab, var(--muted) 30%, transparent); padding:8px 12px; border-radius:999px; cursor:pointer}
+    /* Guestbook */
+    .guestbook form{display:grid; gap:10px; margin-bottom:10px}
+    .guestbook input,.guestbook textarea{
+      width:100%; padding:12px; border-radius:12px; border:1px solid color-mix(in oklab, var(--muted) 25%, transparent); background:var(--card); color:var(--text)
+    }
+    .guestbook button{padding:10px 14px; border-radius:10px; border:none; font-weight:700; cursor:pointer; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:white; box-shadow: var(--shadow)}
+    .gb-item{background:var(--card); border:1px solid color-mix(in oklab, var(--muted) 25%, transparent); border-radius:14px; padding:12px; margin:8px 0}
+    footer{padding:28px 24px; text-align:center; color:var(--muted)}
+    .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; clip-path:inset(50%)}
+  </style>
+</head>
+<body>
+  <!-- Body content omitted for brevity in this code cell -->
+</body>
+</html>
